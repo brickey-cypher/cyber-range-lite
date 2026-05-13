@@ -1,6 +1,3 @@
-// file: src/pages/Home.jsx
-
-import React from 'react';
 import { scenarios } from "../core/scenarios";
 
 export default function Home({ onSelectScenario }) {
@@ -16,11 +13,21 @@ export default function Home({ onSelectScenario }) {
 
       <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
 
-        {scenarios.map((scenario) => (
+        {scenarios?.map((scenario) => (
           <div
             key={scenario.id}
-            onClick={() => onSelectScenario(scenario)}
-            className="cursor-pointer bg-zinc-900 p-6 rounded-xl border border-zinc-800"
+            onClick={() => onSelectScenario?.(scenario)}
+            className="
+              cursor-pointer
+              bg-zinc-900
+              p-6
+              rounded-xl
+              border border-zinc-800
+              hover:bg-zinc-800
+              hover:scale-[1.02]
+              transition
+              active:scale-[0.98]
+            "
           >
             <h2 className="text-xl font-bold mb-2">
               {scenario.title}
