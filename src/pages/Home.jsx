@@ -60,6 +60,8 @@ export default function Home({ onSelectScenario }) {
       </div>
 
       <main className="mx-auto max-w-6xl space-y-12 px-6 py-10">
+        <AboutProject />
+
         <ScenarioSection
           title="Everyday Internet Safety"
           description="Short practice labs for common online decisions."
@@ -76,6 +78,40 @@ export default function Home({ onSelectScenario }) {
         />
       </main>
     </div>
+  );
+}
+
+function AboutProject() {
+  return (
+    <section className="grid gap-5 rounded-lg border border-white/10 bg-zinc-900 p-6 shadow-lg shadow-black/20 lg:grid-cols-[1.2fr_0.8fr]">
+      <div>
+        <p className="mb-2 text-sm font-medium uppercase text-emerald-300">
+          About this project
+        </p>
+        <h2 className="text-2xl font-bold">
+          Interactive security awareness for everyday users
+        </h2>
+        <p className="mt-3 text-sm leading-6 text-zinc-300">
+          Cyber Range Lite is a portfolio project built to make internet safety
+          easier to practice. Instead of relying on lectures or technical
+          jargon, it presents realistic situations where users inspect clues,
+          make a choice, and learn why that choice matters.
+        </p>
+      </div>
+
+      <div className="rounded-lg border border-zinc-800 bg-zinc-950 p-4">
+        <p className="mb-3 text-sm font-semibold text-zinc-200">
+          Skills demonstrated
+        </p>
+        <ul className="space-y-2 text-sm text-zinc-400">
+          <li>React component architecture</li>
+          <li>Scenario-driven learning design</li>
+          <li>Cybersecurity awareness concepts</li>
+          <li>Responsive UI and visual simulations</li>
+          <li>Production build and Netlify deployment</li>
+        </ul>
+      </div>
+    </section>
   );
 }
 
