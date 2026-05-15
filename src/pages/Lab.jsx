@@ -1,5 +1,3 @@
-// file: src/pages/Lab.jsx
-
 import ScenarioRenderer from "../components/labs/ScenarioRenderer";
 
 export default function Lab({ scenario, onBack }) {
@@ -12,16 +10,19 @@ export default function Lab({ scenario, onBack }) {
   }
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center p-4">
+    <div className="min-h-screen bg-[#09090b] px-4 py-6 text-white">
+      <div className="mx-auto flex w-full max-w-5xl flex-col">
+        <button
+          onClick={onBack}
+          className="mb-5 w-fit rounded-full border border-zinc-800 bg-zinc-900 px-4 py-2 text-sm text-zinc-300 hover:border-zinc-700 hover:bg-zinc-800 hover:text-white"
+        >
+          Back to Menu
+        </button>
 
-      <button
-        onClick={onBack}
-        className="mb-4 text-sm text-zinc-400 hover:text-white"
-      >
-        ← Back to Menu
-      </button>
-
-      <ScenarioRenderer scenario={scenario} />
+        <div className="flex justify-center">
+          <ScenarioRenderer scenario={scenario} />
+        </div>
+      </div>
     </div>
   );
 }

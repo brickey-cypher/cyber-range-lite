@@ -1,5 +1,3 @@
-// file: src/core/engine/scenarioEngine.js
-
 export function evaluateScenario(scenario, inputState) {
   switch (scenario.type) {
     case "login_injection":
@@ -11,24 +9,28 @@ export function evaluateScenario(scenario, inputState) {
     default:
       return {
         success: false,
-        message: "Unknown scenario type"
+        message: "Unknown scenario type",
       };
   }
 }
 
-/* ---------------- LOGIN ---------------- */
-
 function evaluateLoginInjection(scenario, inputState) {
   const { username, password } = inputState;
+  const normalizedUsername = username
+    .trim()
+    .toLowerCase()
+    .replace(/[.;]+$/g, "")
+    .replace(/\s+/g, " ");
+  const acceptedPatterns = scenario.rules.acceptedInjectionPatterns ?? [];
 
-  const isInjectionAttempt =
-    username.includes("'") ||
-    username.toLowerCase().includes("or 1=1");
+  const isInjectionAttempt = acceptedPatterns.some((pattern) =>
+    normalizedUsername.includes(pattern)
+  );
 
   if (isInjectionAttempt && scenario.rules.allowInjection) {
     return {
       success: true,
-      message: "Access granted via injection (vulnerability exploited)"
+      message: "Access granted via injection. The username changed the query logic.",
     };
   }
 
@@ -38,43 +40,41 @@ function evaluateLoginInjection(scenario, inputState) {
   ) {
     return {
       success: true,
-      message: "Access granted (valid credentials)"
+      message: "Access granted with valid credentials.",
     };
   }
 
   return {
     success: false,
-    message: "Access denied"
+    message: "Access denied",
   };
 }
 
-/* ---------------- XSS ---------------- */
-
 function evaluateXSS(scenario, inputState) {
   const { input, mode } = inputState;
+  const normalizedInput = input.trim().toLowerCase();
+  const acceptedPatterns = scenario.rules.acceptedPayloadPatterns ?? [];
 
-  const containsScript =
-    input.toLowerCase().includes("<script>") ||
-    input.toLowerCase().includes("javascript:");
+  const containsScript = acceptedPatterns.some((pattern) =>
+    normalizedInput.includes(pattern)
+  );
 
-  // Vulnerable mode (no sanitization)
   if (mode === "vulnerable" && containsScript) {
     return {
       success: true,
-      message: "XSS executed (unsafe rendering detected)"
+      message: "XSS executed. Unsafe rendering detected.",
     };
   }
 
-  // Safe mode (sanitized)
   if (mode === "safe") {
     return {
       success: false,
-      message: "Input sanitized — script blocked"
+      message: "Input sanitized: script blocked",
     };
   }
 
   return {
     success: false,
-    message: "No exploit detected"
+    message: "No exploit detected",
   };
 }
