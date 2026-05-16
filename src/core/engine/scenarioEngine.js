@@ -1,3 +1,5 @@
+// Engine-backed scenarios use a small evaluator instead of baking all logic into
+// React components. Each branch accepts a scenario definition plus lab input state.
 export function evaluateScenario(scenario, inputState) {
   switch (scenario.type) {
     case "login_injection":

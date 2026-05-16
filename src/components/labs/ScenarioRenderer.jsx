@@ -4,6 +4,8 @@ import FakeLoginPageLab from "./FakeLoginPageLab";
 import LoginInjectionLab from "./LoginInjectionLab";
 import XssInjectionLab from "./XssInjectionLab";
 
+// ScenarioRenderer is the single dispatch point between scenario data and UI.
+// For this project size, explicit branching is easier to follow than a registry.
 export default function ScenarioRenderer({ scenario }) {
   const safeScenario = {
     title: "Unknown Scenario",

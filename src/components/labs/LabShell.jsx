@@ -1,5 +1,7 @@
 import { useState } from "react";
 
+// Shared frame for lab experiences. Individual labs supply the interactive body,
+// while LabShell keeps result messaging, hints, and completion behavior consistent.
 export default function LabShell({
   scenario,
   result,
