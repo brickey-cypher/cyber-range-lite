@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { advancedScenarios, everydayScenarios } from "../core/scenarios";
 
 const cardAccents = {
@@ -39,7 +40,7 @@ const cardAccents = {
   },
 };
 
-export default function Home({ onSelectScenario }) {
+const Home = memo(function Home({ onSelectScenario }) {
   return (
     <div className="min-h-screen bg-[#09090b] text-white">
       <div className="border-b border-white/10 bg-zinc-950">
@@ -79,9 +80,11 @@ export default function Home({ onSelectScenario }) {
       </main>
     </div>
   );
-}
+});
 
-function AboutProject() {
+export default Home;
+
+const AboutProject = memo(function AboutProject() {
   return (
     <section className="grid gap-5 rounded-lg border border-white/10 bg-zinc-900 p-6 shadow-lg shadow-black/20 lg:grid-cols-[1.2fr_0.8fr]">
       <div>
@@ -113,9 +116,9 @@ function AboutProject() {
       </div>
     </section>
   );
-}
+});
 
-function ScenarioSection({
+const ScenarioSection = memo(function ScenarioSection({
   title,
   description,
   scenarios,
@@ -130,9 +133,8 @@ function ScenarioSection({
       </div>
 
       <div
-        className={`grid gap-5 ${
-          compact ? "md:grid-cols-2" : "md:grid-cols-2 xl:grid-cols-3"
-        }`}
+        className={`grid gap-5 ${compact ? "md:grid-cols-2" : "md:grid-cols-2 xl:grid-cols-3"
+          }`}
       >
         {scenarios.map((scenario) => (
           <ScenarioCard
@@ -144,9 +146,9 @@ function ScenarioSection({
       </div>
     </section>
   );
-}
+});
 
-function ScenarioCard({ scenario, onSelectScenario }) {
+const ScenarioCard = memo(function ScenarioCard({ scenario, onSelectScenario }) {
   const accent = cardAccents[scenario.id] ?? cardAccents.default;
 
   return (
@@ -203,4 +205,4 @@ function ScenarioCard({ scenario, onSelectScenario }) {
       </div>
     </button>
   );
-}
+});
