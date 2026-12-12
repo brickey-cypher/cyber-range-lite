@@ -1,37 +1,38 @@
 <!-- file: index.html -->
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="google-site-verification"
+      content="I5Yu9mBm2aCZbBY8UEv4h6uxNpGv0lY9cHE3h5xepe8"
+    />
+    <title>Cyber Range Lite</title>
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="modulepreload" href="/src/main.jsx" />
+    <style>
+      /* Critical CSS for immediate paint */
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #09090b;
+        min-height: 100vh;
+      }
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="google-site-verification" content="I5Yu9mBm2aCZbBY8UEv4h6uxNpGv0lY9cHE3h5xepe8" />
-  <title>Cyber Range Lite</title>
-  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
-  <link rel="dns-prefetch" href="https://fonts.gstatic.com">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="modulepreload" href="/src/main.jsx">
-  <style>
-    /* Critical CSS for immediate paint */
-    html,
-    body {
-      margin: 0;
-      padding: 0;
-      background: #09090b;
-      min-height: 100vh
-    }
+      #root {
+        min-height: 100vh;
+      }
+    </style>
+  </head>
 
-    #root {
-      min-height: 100vh
-    }
-  </style>
-</head>
+  <body>
+    <div id="root"></div>
 
-<body>
-  <div id="root"></div>
-
-  <script type="module" src="/src/main.jsx"></script>
-</body>
-
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { evaluateScenario } from "../../core/engine/scenarioEngine";
 import LabShell from "./LabShell";
 
@@ -159,3 +159,4 @@ function XssInjectionBreakdown() {
     </>
   );
 }
+
