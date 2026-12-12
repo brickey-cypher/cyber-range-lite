@@ -13,6 +13,7 @@ export default function LabShell({
   children,
   accentClass = "bg-blue-600",
   breakdown,
+  afterHints,
 }) {
   const [showBreakdown, setShowBreakdown] = useState(false);
 
@@ -63,6 +64,8 @@ export default function LabShell({
           ))}
         </ol>
       )}
+
+      {afterHints}
 
       {status === "success" && (
         <div className="mt-6 rounded-lg border border-emerald-700 bg-emerald-950 p-5">
