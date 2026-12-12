@@ -1,0 +1,24 @@
+# Dependencies & build output (saves massive token quota)
+node_modules/
+dist/
+build/
+.vite/
+
+# Lockfiles & large static assets
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.svg
+*.ico
+*.woff
+*.woff2
+
+# Environment & local secrets
+.env
+.env.*
+!.env.example
+.git/
