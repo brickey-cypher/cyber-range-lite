@@ -35,6 +35,24 @@ export default function XssInjectionLab({ scenario }) {
     setStatus("idle");
   }
 
+  const vulnerablePreviewDoc = `<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      margin: 0;
+      color: #ffffff;
+      background: transparent;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 1rem;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>${input}</body>
+</html>`;
+
   return (
     <LabShell
       scenario={scenario}
@@ -98,7 +116,12 @@ export default function XssInjectionLab({ scenario }) {
 
         <div className="mt-2">
           {mode === "vulnerable" ? (
-            <div dangerouslySetInnerHTML={{ __html: input }} />
+            <iframe
+              sandbox="allow-scripts allow-modals"
+              title="Unsafe comment preview"
+              srcDoc={vulnerablePreviewDoc}
+              className="w-full border-0 bg-transparent h-20"
+            />
           ) : (
             <div>{input}</div>
           )}
