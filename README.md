@@ -7,7 +7,7 @@ The project is structured around scenario data. The UI reads a scenario definiti
 ## What it includes
 
 - Everyday safety labs for phishing, scam texts, fake login pages, unsafe downloads, and app permissions
-- Introductory technical labs for SQL injection and XSS
+- Introductory technical labs for SQL injection and XSS (with iframe sandbox isolation for untrusted XSS payloads)
 - A lightweight scenario engine for labs that need rule-based evaluation
 - A Vite + React frontend with Tailwind utility classes
 

@@ -54,9 +54,14 @@ Defines the shared frame for most labs:
 - objective copy
 - result panel
 - guided hints
+- optional extra/after-hints panels (such as sandbox boundary walkthroughs)
 - success state and learning breakdown
 
 Keeping this shared layout centralized is what makes the labs feel consistent.
+
+### `src/components/labs/XssInjectionLab.jsx`
+
+Renders the XSS injection lab where Unsafe Mode renders untrusted HTML/JS payloads inside an isolated `<iframe sandbox="allow-scripts allow-modals" srcDoc={...}>` (intentionally omitting `allow-same-origin`) to enforce an opaque `null` origin and block access to `window.parent`, cookies, or `localStorage`. It is paired with a collapsible DevTools sandbox boundary verification guide.
 
 ### `src/core/scenarios/*`
 
@@ -81,6 +86,10 @@ The app has only two user-facing states:
 - active scenario
 
 Using local state keeps the navigation logic obvious and avoids adding route setup that the current product does not need.
+
+### Why the XSS lab uses an isolated iframe sandbox
+
+Omitting `allow-same-origin` lets learners safely execute real XSS payloads and trigger alerts visually without exposing the host React application's DOM or storage.
 
 ### Why scenarios are data-first
 
@@ -125,3 +134,4 @@ There is no automated test suite yet. For now, manual verification should cover:
 - success/failure feedback for each lab
 - reset behavior after completing a lab
 - exploit lab behavior in both vulnerable and safe paths
+- XSS sandbox isolation in Unsafe Mode (verifying cross-origin SecurityError in DevTools Console)
